@@ -1,4 +1,4 @@
-FROM node:22.22.3
+FROM node:24-bookworm
 
 RUN apt-get update && apt-get install -y \
     python3 \
@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
     jq \
     && rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g openclaw
+RUN npm install -g openclaw@2026.12.21
 RUN npm install -g zubeid-youtube-mcp-server
 RUN pip3 install yt-dlp --break-system-packages
 
